@@ -1,0 +1,1665 @@
+<!DOCTYPE html>
+<html lang="bn" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#1a3a2a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>ফতোয়া লেখক — Islamic Document Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&family=Noto+Serif+Bengali:wght@400;600;700&family=Amiri:ital,wght@0,400;0,700;1,400&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --emerald-950: #022c22;
+  --emerald-900: #064e3b;
+  --emerald-800: #065f46;
+  --emerald-700: #047857;
+  --emerald-600: #059669;
+  --emerald-500: #10b981;
+  --emerald-200: #a7f3d0;
+  --emerald-100: #d1fae5;
+  --emerald-50:  #ecfdf5;
+  --gold-500: #d4a853;
+  --gold-400: #e2bc72;
+  --gold-300: #f0d090;
+  --paper: #fdfcf7;
+  --paper-shadow: #e8e4d8;
+  --ink: #1c1917;
+  --ink-light: #44403c;
+  --ui-bg: #0f2419;
+  --ui-surface: #162e1f;
+  --ui-border: #1e3d2a;
+  --ui-hover: #1f4030;
+  --radius: 12px;
+  --toolbar-h: 56px;
+  --bottom-h: 64px;
+  --font-bn: 'Noto Serif Bengali', serif;
+  --font-ar: 'Amiri', serif;
+  --font-en: 'IM Fell English', serif;
+  --shadow-paper: 0 4px 32px rgba(0,0,0,0.35), 0 2px 8px rgba(0,0,0,0.2);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; }
+body {
+  background: var(--ui-bg);
+  color: #e8e4d8;
+  font-family: var(--font-bn);
+  height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ═══════════════ TOP BAR ═══════════════ */
+#topbar {
+  height: var(--toolbar-h);
+  background: linear-gradient(135deg, var(--emerald-900) 0%, var(--emerald-950) 100%);
+  border-bottom: 1px solid var(--emerald-700);
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  gap: 8px;
+  flex-shrink: 0;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.4);
+  position: relative;
+  z-index: 100;
+}
+
+#topbar .logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+}
+#topbar .logo-icon {
+  width: 34px;
+  height: 34px;
+  background: linear-gradient(135deg, var(--gold-400), var(--gold-500));
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  box-shadow: 0 2px 8px rgba(212,168,83,0.4);
+  flex-shrink: 0;
+}
+#topbar .logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+#topbar .logo-text .app-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--gold-300);
+  letter-spacing: 0.3px;
+}
+#topbar .logo-text .doc-name {
+  font-size: 11px;
+  color: var(--emerald-200);
+  opacity: 0.8;
+  max-width: 140px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#topbar .topbar-actions {
+  display: flex;
+  gap: 4px;
+}
+.topbar-btn {
+  width: 38px;
+  height: 38px;
+  border: none;
+  background: rgba(255,255,255,0.07);
+  border-radius: 10px;
+  color: var(--emerald-200);
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+  position: relative;
+}
+.topbar-btn:active { background: rgba(255,255,255,0.15); transform: scale(0.93); }
+.topbar-btn.primary {
+  background: linear-gradient(135deg, var(--gold-500), var(--gold-400));
+  color: var(--emerald-950);
+  font-weight: 700;
+  font-size: 13px;
+  width: auto;
+  padding: 0 14px;
+  gap: 4px;
+}
+.topbar-btn.primary:active { filter: brightness(0.9); }
+
+/* ═══════════════ FORMAT TOOLBAR ═══════════════ */
+#formattoolbar {
+  height: 48px;
+  background: var(--ui-surface);
+  border-bottom: 1px solid var(--ui-border);
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+  gap: 2px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  flex-shrink: 0;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+#formattoolbar::-webkit-scrollbar { display: none; }
+
+.fmt-sep {
+  width: 1px;
+  height: 28px;
+  background: var(--ui-border);
+  margin: 0 4px;
+  flex-shrink: 0;
+}
+.fmt-btn {
+  height: 36px;
+  min-width: 36px;
+  padding: 0 8px;
+  border: none;
+  background: transparent;
+  border-radius: 8px;
+  color: #c8c4bc;
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.12s;
+  flex-shrink: 0;
+  font-family: var(--font-bn);
+  white-space: nowrap;
+  gap: 4px;
+}
+.fmt-btn:active, .fmt-btn.active {
+  background: rgba(16,185,129,0.15);
+  color: var(--emerald-400, #34d399);
+}
+.fmt-btn.active { background: rgba(16,185,129,0.2); }
+.fmt-btn svg { width: 16px; height: 16px; }
+
+/* Font size display */
+#font-size-display {
+  background: rgba(255,255,255,0.06);
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 13px;
+  color: #e8e4d8;
+  min-width: 42px;
+  text-align: center;
+  border: 1px solid var(--ui-border);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* ═══════════════ EDITOR AREA ═══════════════ */
+#editor-scroll {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: #2a2a2a;
+  -webkit-overflow-scrolling: touch;
+  padding: 20px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+/* A4 Paper */
+.page-wrapper {
+  width: 100%;
+  max-width: 680px;
+  position: relative;
+}
+
+.page-number-label {
+  text-align: center;
+  font-size: 11px;
+  color: #888;
+  margin-bottom: 8px;
+  font-family: var(--font-en);
+}
+
+#a4-page {
+  width: 100%;
+  aspect-ratio: 210 / 297;
+  background: var(--paper);
+  border-radius: 4px;
+  box-shadow: var(--shadow-paper);
+  position: relative;
+  overflow: hidden;
+}
+
+/* The actual content editable area inside paper */
+#doc-editor {
+  position: absolute;
+  inset: 0;
+  padding: var(--margin-top, 25mm) var(--margin-right, 20mm) var(--margin-bottom, 25mm) var(--margin-left, 20mm);
+  font-family: var(--font-bn);
+  font-size: 14pt;
+  line-height: var(--line-height, 1.8);
+  color: var(--ink);
+  outline: none;
+  overflow: hidden;
+  word-wrap: break-word;
+  white-space: pre-wrap;
+}
+#doc-editor:focus { outline: none; }
+#doc-editor[contenteditable="true"] { cursor: text; }
+
+/* Typography in editor */
+#doc-editor p { margin-bottom: 0.5em; }
+#doc-editor .arabic-block {
+  direction: rtl;
+  text-align: right;
+  font-family: var(--font-ar);
+  font-size: 16pt;
+  line-height: 2.2;
+  color: var(--emerald-900);
+}
+#doc-editor .bangla-block {
+  direction: ltr;
+  font-family: var(--font-bn);
+}
+
+/* Page overflow indicator */
+#page-overflow {
+  display: none;
+  background: var(--paper);
+  border-radius: 4px;
+  box-shadow: var(--shadow-paper);
+  padding: 20mm;
+  font-family: var(--font-bn);
+  font-size: 14pt;
+  line-height: 1.8;
+  color: var(--ink);
+  width: 100%;
+  margin-top: 16px;
+}
+
+/* ═══════════════ STATUS BAR ═══════════════ */
+#statusbar {
+  height: 32px;
+  background: var(--ui-surface);
+  border-top: 1px solid var(--ui-border);
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  gap: 12px;
+  flex-shrink: 0;
+  font-size: 11px;
+  color: #888;
+  overflow: hidden;
+}
+#statusbar span { white-space: nowrap; }
+#statusbar .dot { opacity: 0.4; }
+
+/* ═══════════════ BOTTOM KEYBOARD TOOLBAR ═══════════════ */
+#kbtoolbar {
+  height: var(--bottom-h);
+  background: linear-gradient(180deg, var(--ui-surface) 0%, var(--emerald-950) 100%);
+  border-top: 1px solid var(--emerald-700);
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+  gap: 2px;
+  flex-shrink: 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+#kbtoolbar::-webkit-scrollbar { display: none; }
+
+.kb-btn {
+  height: 48px;
+  min-width: 48px;
+  padding: 0 10px;
+  border: none;
+  background: rgba(255,255,255,0.05);
+  border-radius: 10px;
+  color: var(--emerald-200);
+  font-size: 12px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.12s;
+  flex-shrink: 0;
+  gap: 2px;
+  border: 1px solid var(--ui-border);
+  font-family: var(--font-bn);
+}
+.kb-btn .icon { font-size: 18px; line-height: 1; }
+.kb-btn .label { font-size: 9px; opacity: 0.7; }
+.kb-btn:active { background: rgba(16,185,129,0.2); border-color: var(--emerald-600); transform: scale(0.94); }
+
+/* ═══════════════ PANELS & MODALS ═══════════════ */
+.panel-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(4px);
+  z-index: 200;
+  display: none;
+  align-items: flex-end;
+}
+.panel-overlay.open { display: flex; }
+
+.bottom-panel {
+  width: 100%;
+  background: var(--ui-surface);
+  border-radius: 20px 20px 0 0;
+  padding: 20px 16px;
+  max-height: 80vh;
+  overflow-y: auto;
+  border-top: 2px solid var(--emerald-700);
+}
+.panel-handle {
+  width: 40px;
+  height: 4px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 2px;
+  margin: 0 auto 16px;
+}
+.panel-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--gold-300);
+  margin-bottom: 20px;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* Setting rows */
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--ui-border);
+}
+.setting-row:last-child { border-bottom: none; }
+.setting-label { font-size: 14px; color: #c8c4bc; }
+.setting-sublabel { font-size: 11px; color: #888; margin-top: 2px; }
+.setting-control { display: flex; align-items: center; gap: 8px; }
+.stepper-btn {
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--ui-border);
+  background: var(--ui-hover);
+  border-radius: 8px;
+  color: var(--emerald-200);
+  font-size: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.12s;
+}
+.stepper-btn:active { background: var(--emerald-800); }
+.stepper-value {
+  min-width: 48px;
+  text-align: center;
+  font-size: 14px;
+  color: #e8e4d8;
+}
+
+/* Toggle switch */
+.toggle-switch {
+  width: 48px;
+  height: 26px;
+  background: var(--ui-border);
+  border-radius: 13px;
+  position: relative;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.toggle-switch.on { background: var(--emerald-600); }
+.toggle-switch::after {
+  content: '';
+  position: absolute;
+  left: 3px;
+  top: 3px;
+  width: 20px;
+  height: 20px;
+  background: white;
+  border-radius: 50%;
+  transition: transform 0.2s;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+}
+.toggle-switch.on::after { transform: translateX(22px); }
+
+/* Action button */
+.action-btn {
+  width: 100%;
+  height: 52px;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.15s;
+  font-family: var(--font-bn);
+  margin-bottom: 10px;
+}
+.action-btn.primary-green {
+  background: linear-gradient(135deg, var(--emerald-700), var(--emerald-600));
+  color: white;
+  box-shadow: 0 4px 16px rgba(5,150,105,0.3);
+}
+.action-btn.primary-gold {
+  background: linear-gradient(135deg, var(--gold-500), var(--gold-400));
+  color: var(--emerald-950);
+  box-shadow: 0 4px 16px rgba(212,168,83,0.3);
+}
+.action-btn.outline {
+  background: transparent;
+  border: 1.5px solid var(--ui-border);
+  color: #c8c4bc;
+}
+.action-btn:active { transform: scale(0.97); filter: brightness(0.9); }
+
+/* Template cards */
+.template-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+.template-card {
+  background: var(--ui-hover);
+  border-radius: 12px;
+  padding: 14px;
+  border: 1.5px solid var(--ui-border);
+  cursor: pointer;
+  transition: all 0.15s;
+  text-align: center;
+}
+.template-card:active { border-color: var(--emerald-600); background: rgba(5,150,105,0.15); }
+.template-card .tc-icon { font-size: 28px; margin-bottom: 6px; }
+.template-card .tc-name { font-size: 12px; color: #c8c4bc; }
+
+/* Toast notification */
+#toast {
+  position: fixed;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--emerald-800);
+  color: white;
+  padding: 10px 20px;
+  border-radius: 20px;
+  font-size: 13px;
+  opacity: 0;
+  transition: all 0.3s;
+  z-index: 999;
+  white-space: nowrap;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+  border: 1px solid var(--emerald-600);
+  pointer-events: none;
+}
+#toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* Segmented control */
+.seg-control {
+  display: flex;
+  background: rgba(0,0,0,0.2);
+  border-radius: 10px;
+  padding: 3px;
+  gap: 2px;
+}
+.seg-btn {
+  flex: 1;
+  height: 32px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #888;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: var(--font-bn);
+}
+.seg-btn.active {
+  background: var(--emerald-700);
+  color: white;
+}
+
+/* Premium section */
+.premium-badge {
+  background: linear-gradient(135deg, var(--gold-500), #b8860b);
+  color: var(--emerald-950);
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 700;
+}
+.premium-card {
+  background: linear-gradient(135deg, rgba(212,168,83,0.1), rgba(212,168,83,0.05));
+  border: 1.5px solid rgba(212,168,83,0.3);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 10px;
+}
+.premium-card h3 { font-size: 15px; color: var(--gold-300); margin-bottom: 4px; }
+.premium-card p { font-size: 12px; color: #888; }
+
+/* doc drawer */
+.doc-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid var(--ui-border);
+  margin-bottom: 8px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.doc-item:active { background: var(--ui-hover); }
+.doc-item .doc-icon { font-size: 24px; flex-shrink: 0; }
+.doc-item .doc-info { flex: 1; min-width: 0; }
+.doc-item .doc-info .doc-title { font-size: 14px; color: #e8e4d8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.doc-item .doc-info .doc-meta { font-size: 11px; color: #888; margin-top: 2px; }
+.doc-item .doc-actions { display: flex; gap: 4px; }
+.doc-action-btn {
+  width: 30px; height: 30px;
+  border: none; background: transparent;
+  color: #666; font-size: 14px;
+  border-radius: 6px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+}
+.doc-action-btn:active { background: rgba(255,255,255,0.1); }
+
+/* ═══════════════ FONT SIZE MODAL ═══════════════ */
+.font-size-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin: 12px 0;
+}
+.fs-btn {
+  height: 44px;
+  border: 1.5px solid var(--ui-border);
+  background: var(--ui-hover);
+  border-radius: 10px;
+  color: #c8c4bc;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.fs-btn.active {
+  border-color: var(--emerald-600);
+  background: rgba(5,150,105,0.2);
+  color: var(--emerald-200);
+}
+.fs-btn:active { transform: scale(0.94); }
+
+/* Scrollbar custom */
+#editor-scroll::-webkit-scrollbar { width: 4px; }
+#editor-scroll::-webkit-scrollbar-track { background: transparent; }
+#editor-scroll::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 2px; }
+
+/* RTL direction class */
+.rtl-mode { direction: rtl; }
+
+/* heading styles */
+.doc-h1 { font-size: 20pt; font-weight: 700; text-align: center; margin: 0.5em 0; }
+.doc-h2 { font-size: 16pt; font-weight: 700; margin: 0.5em 0; }
+
+/* watermark for page */
+.page-content-area {
+  position: absolute;
+  inset: 0;
+}
+
+/* islamic decorative header */
+.islamic-header {
+  text-align: center;
+  color: var(--emerald-900);
+  font-family: var(--font-ar);
+  font-size: 20pt;
+  line-height: 1.5;
+  padding-bottom: 8pt;
+  border-bottom: 2px solid var(--gold-500);
+  margin-bottom: 12pt;
+}
+
+/* Animate */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.bottom-panel { animation: fadeUp 0.25s ease; }
+
+/* Print styles */
+@media print {
+  body > *:not(#a4-page) { display: none !important; }
+  #a4-page {
+    width: 210mm !important;
+    height: 297mm !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    position: fixed !important;
+    top: 0 !important; left: 0 !important;
+  }
+}
+
+/* Safe area */
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+  #kbtoolbar { padding-bottom: max(8px, env(safe-area-inset-bottom)); height: calc(var(--bottom-h) + env(safe-area-inset-bottom)); }
+}
+
+/* Cursor blink in editor area */
+#doc-editor:empty::before {
+  content: attr(data-placeholder);
+  color: #9ca3af;
+  pointer-events: none;
+}
+
+/* Color picker row */
+.color-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.color-dot {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: all 0.15s;
+  flex-shrink: 0;
+}
+.color-dot:active, .color-dot.selected { border-color: white; transform: scale(1.15); }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ TOP BAR ═══════════════ -->
+<div id="topbar">
+  <div class="logo">
+    <div class="logo-icon">🕌</div>
+    <div class="logo-text">
+      <span class="app-name">ফতোয়া লেখক</span>
+      <span class="doc-name" id="doc-title-display">নতুন দলিল</span>
+    </div>
+  </div>
+  <div class="topbar-actions">
+    <button class="topbar-btn" onclick="openPanel('docs-panel')" title="ডকুমেন্ট">📄</button>
+    <button class="topbar-btn" onclick="openPanel('templates-panel')" title="টেমপ্লেট">📋</button>
+    <button class="topbar-btn" onclick="openPanel('settings-panel')" title="সেটিং">⚙️</button>
+    <button class="topbar-btn primary" onclick="openPanel('export-panel')">↗ এক্সপোর্ট</button>
+  </div>
+</div>
+
+<!-- ═══════════════ FORMAT TOOLBAR ═══════════════ -->
+<div id="formattoolbar">
+  <!-- Bold, Italic, Underline -->
+  <button class="fmt-btn" id="btn-bold" onclick="execCmd('bold')" title="গাঢ়">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 4h8a4 4 0 0 1 4 4 4 4 0 0 1-4 4H6z"/><path d="M6 12h9a4 4 0 0 1 4 4 4 4 0 0 1-4 4H6z"/></svg>
+  </button>
+  <button class="fmt-btn" id="btn-italic" onclick="execCmd('italic')" title="তির্যক">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="4" x2="10" y2="4"/><line x1="14" y1="20" x2="5" y2="20"/><line x1="15" y1="4" x2="9" y2="20"/></svg>
+  </button>
+  <button class="fmt-btn" id="btn-underline" onclick="execCmd('underline')" title="আন্ডারলাইন">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 3v7a6 6 0 0 0 6 6 6 6 0 0 0 6-6V3"/><line x1="4" y1="21" x2="20" y2="21"/></svg>
+  </button>
+
+  <div class="fmt-sep"></div>
+
+  <!-- Alignment -->
+  <button class="fmt-btn" id="btn-alignL" onclick="execCmd('justifyLeft')" title="বাম">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="15" y2="12"/><line x1="3" y1="18" x2="18" y2="18"/></svg>
+  </button>
+  <button class="fmt-btn" id="btn-alignC" onclick="execCmd('justifyCenter')" title="মধ্য">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="6" y1="12" x2="18" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+  </button>
+  <button class="fmt-btn" id="btn-alignR" onclick="execCmd('justifyRight')" title="ডান/আরবি">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="9" y1="12" x2="21" y2="12"/><line x1="6" y1="18" x2="21" y2="18"/></svg>
+  </button>
+  <button class="fmt-btn" id="btn-alignJ" onclick="execCmd('justifyFull')" title="সমন্বয়">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+  </button>
+
+  <div class="fmt-sep"></div>
+
+  <!-- Font Size -->
+  <button class="fmt-btn" onclick="changeFontSize(-2)" style="font-size:13px;font-weight:700;letter-spacing:-1px;">A−</button>
+  <div id="font-size-display" onclick="openPanel('fontsize-panel')">১৪</div>
+  <button class="fmt-btn" onclick="changeFontSize(2)" style="font-size:13px;font-weight:700;letter-spacing:-1px;">A+</button>
+
+  <div class="fmt-sep"></div>
+
+  <!-- Lists -->
+  <button class="fmt-btn" onclick="execCmd('insertUnorderedList')" title="তালিকা">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="9" y1="6" x2="20" y2="6"/><line x1="9" y1="12" x2="20" y2="12"/><line x1="9" y1="18" x2="20" y2="18"/><circle cx="4" cy="6" r="1.5" fill="currentColor" stroke="none"/><circle cx="4" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="4" cy="18" r="1.5" fill="currentColor" stroke="none"/></svg>
+  </button>
+  <button class="fmt-btn" onclick="execCmd('insertOrderedList')" title="নম্বর তালিকা" style="font-size:12px;letter-spacing:0.5px;">১২৩</button>
+
+  <div class="fmt-sep"></div>
+
+  <!-- RTL toggle -->
+  <button class="fmt-btn" id="btn-rtl" onclick="toggleRTL()" title="আরবি/RTL">
+    <span style="font-family:var(--font-ar);font-size:13px;">ع</span>
+    <span style="font-size:10px;margin-left:2px;">RTL</span>
+  </button>
+  <button class="fmt-btn" id="btn-ltr" onclick="toggleLTR()" title="বাংলা/LTR" style="color:var(--emerald-400,#34d399);">
+    <span style="font-size:12px;">বাং</span>
+    <span style="font-size:10px;margin-left:2px;">LTR</span>
+  </button>
+
+  <div class="fmt-sep"></div>
+
+  <!-- Indent -->
+  <button class="fmt-btn" onclick="execCmd('indent')" title="ইন্ডেন্ট">→|</button>
+  <button class="fmt-btn" onclick="execCmd('outdent')" title="আউটডেন্ট">|←</button>
+
+  <!-- Undo Redo -->
+  <div class="fmt-sep"></div>
+  <button class="fmt-btn" onclick="execCmd('undo')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7v6h6"/><path d="M3 13C5 8 10 5 15 5a9 9 0 0 1 9 9"/></svg>
+  </button>
+  <button class="fmt-btn" onclick="execCmd('redo')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 7v6h-6"/><path d="M21 13C19 8 14 5 9 5a9 9 0 0 0-9 9"/></svg>
+  </button>
+</div>
+
+<!-- ═══════════════ EDITOR SCROLL AREA ═══════════════ -->
+<div id="editor-scroll">
+  <div class="page-wrapper">
+    <div class="page-number-label">পৃষ্ঠা ১</div>
+    <div id="a4-page">
+      <div id="doc-editor"
+           contenteditable="true"
+           spellcheck="false"
+           data-placeholder="এখানে লেখা শুরু করুন...&#10;&#10;আরবি লিখতে RTL বাটন চাপুন।"
+           aria-label="দলিল সম্পাদক">
+      </div>
+    </div>
+  </div>
+  <!-- overflow pages will be added here dynamically -->
+</div>
+
+<!-- ═══════════════ STATUS BAR ═══════════════ -->
+<div id="statusbar">
+  <span id="st-words">শব্দ: ০</span>
+  <span class="dot">•</span>
+  <span id="st-chars">অক্ষর: ০</span>
+  <span class="dot">•</span>
+  <span id="st-save" style="color:#10b981;">✓ সংরক্ষিত</span>
+  <span class="dot">•</span>
+  <span id="st-page">পৃষ্ঠা: ১</span>
+</div>
+
+<!-- ═══════════════ BOTTOM KEYBOARD TOOLBAR ═══════════════ -->
+<div id="kbtoolbar">
+  <button class="kb-btn" onclick="insertTab()">
+    <span class="icon">⇥</span>
+    <span class="label">ট্যাব</span>
+  </button>
+  <button class="kb-btn" onclick="doClipboard('copy')">
+    <span class="icon">📋</span>
+    <span class="label">কপি</span>
+  </button>
+  <button class="kb-btn" onclick="doClipboard('paste')">
+    <span class="icon">📌</span>
+    <span class="label">পেস্ট</span>
+  </button>
+  <button class="kb-btn" onclick="doClipboard('cut')">
+    <span class="icon">✂️</span>
+    <span class="label">কাট</span>
+  </button>
+  <button class="kb-btn" onclick="execCmd('selectAll')">
+    <span class="icon">⬛</span>
+    <span class="label">সব নির্বাচন</span>
+  </button>
+  <button class="kb-btn" onclick="execCmd('undo')">
+    <span class="icon">↩️</span>
+    <span class="label">আনডু</span>
+  </button>
+  <button class="kb-btn" onclick="execCmd('redo')">
+    <span class="icon">↪️</span>
+    <span class="label">রিডু</span>
+  </button>
+  <button class="kb-btn" onclick="moveCursor('Left')">
+    <span class="icon">◀</span>
+    <span class="label">বাম</span>
+  </button>
+  <button class="kb-btn" onclick="moveCursor('Right')">
+    <span class="icon">▶</span>
+    <span class="label">ডান</span>
+  </button>
+  <button class="kb-btn" onclick="moveCursor('Up')">
+    <span class="icon">▲</span>
+    <span class="label">উপর</span>
+  </button>
+  <button class="kb-btn" onclick="moveCursor('Down')">
+    <span class="icon">▼</span>
+    <span class="label">নিচ</span>
+  </button>
+  <button class="kb-btn" onclick="insertSpecialChar('﴾')">
+    <span class="icon" style="font-family:var(--font-ar)">﴾﴿</span>
+    <span class="label">আয়াত</span>
+  </button>
+  <button class="kb-btn" onclick="insertSpecialChar('☛')">
+    <span class="icon">☛</span>
+    <span class="label">তীর</span>
+  </button>
+  <button class="kb-btn" onclick="insertSpecialChar('—')">
+    <span class="icon">—</span>
+    <span class="label">ড্যাশ</span>
+  </button>
+  <button class="kb-btn" onclick="insertSpecialChar('রহ.')">
+    <span class="icon" style="font-size:13px">রহ.</span>
+    <span class="label">রহ.</span>
+  </button>
+  <button class="kb-btn" onclick="insertSpecialChar('ﷺ')">
+    <span class="icon" style="font-family:var(--font-ar);font-size:14px">ﷺ</span>
+    <span class="label">দরুদ</span>
+  </button>
+  <button class="kb-btn" onclick="insertSpecialChar('﷽')">
+    <span class="icon" style="font-family:var(--font-ar);font-size:11px">﷽</span>
+    <span class="label">বিসমি</span>
+  </button>
+</div>
+
+<!-- ═══════════════ TOAST ═══════════════ -->
+<div id="toast"></div>
+
+<!-- ════════════════════════════════════════════════════════
+     PANELS
+     ════════════════════════════════════════════════════════ -->
+
+<!-- EXPORT PANEL -->
+<div class="panel-overlay" id="export-panel">
+  <div class="bottom-panel">
+    <div class="panel-handle"></div>
+    <div class="panel-title">📤 এক্সপোর্ট করুন</div>
+
+    <button class="action-btn primary-gold" onclick="exportPDF()">
+      🖨️ PDF ডাউনলোড করুন
+    </button>
+    <button class="action-btn primary-green" onclick="exportDOCX()">
+      📝 Word (.docx) ডাউনলোড করুন
+    </button>
+    <button class="action-btn outline" onclick="printDoc()">
+      🖨️ সরাসরি প্রিন্ট করুন
+    </button>
+
+    <div style="height:16px"></div>
+    <div class="panel-title" style="font-size:14px;justify-content:flex-start;gap:8px;margin-bottom:12px;">
+      <span>প্রিমিয়াম ফিচার</span>
+      <span class="premium-badge">PREMIUM</span>
+    </div>
+    <div class="premium-card">
+      <h3>🔤 বিজয় ফরম্যাটে এক্সপোর্ট</h3>
+      <p>ANSI/বিজয় এনকোডিংয়ে .doc ফাইল তৈরি করুন — পুরনো সফটওয়্যারের সাথে সামঞ্জস্যপূর্ণ।</p>
+      <button class="action-btn outline" style="margin:10px 0 0;height:40px;font-size:13px;opacity:0.6;" disabled>🔒 সদস্যপদ প্রয়োজন</button>
+    </div>
+    <div class="premium-card">
+      <h3>☁️ ক্লাউড সিঙ্ক</h3>
+      <p>সকল ডিভাইসে ডকুমেন্ট সিঙ্ক করুন।</p>
+      <button class="action-btn outline" style="margin:10px 0 0;height:40px;font-size:13px;opacity:0.6;" disabled>🔒 শীঘ্রই আসছে</button>
+    </div>
+
+    <button class="action-btn outline" onclick="closePanel('export-panel')" style="margin-top:8px;">বন্ধ করুন</button>
+  </div>
+</div>
+
+<!-- SETTINGS PANEL -->
+<div class="panel-overlay" id="settings-panel">
+  <div class="bottom-panel">
+    <div class="panel-handle"></div>
+    <div class="panel-title">⚙️ পৃষ্ঠা সেটিং</div>
+
+    <div class="setting-row">
+      <div>
+        <div class="setting-label">মার্জিন (মিমি)</div>
+        <div class="setting-sublabel">উপর / নিচ</div>
+      </div>
+      <div class="setting-control">
+        <button class="stepper-btn" onclick="adjustMargin('topbottom', -2)">−</button>
+        <div class="stepper-value" id="sv-topbottom">২৫</div>
+        <button class="stepper-btn" onclick="adjustMargin('topbottom', 2)">+</button>
+      </div>
+    </div>
+
+    <div class="setting-row">
+      <div>
+        <div class="setting-label">মার্জিন (মিমি)</div>
+        <div class="setting-sublabel">বাম / ডান</div>
+      </div>
+      <div class="setting-control">
+        <button class="stepper-btn" onclick="adjustMargin('leftright', -2)">−</button>
+        <div class="stepper-value" id="sv-leftright">২০</div>
+        <button class="stepper-btn" onclick="adjustMargin('leftright', 2)">+</button>
+      </div>
+    </div>
+
+    <div class="setting-row">
+      <div><div class="setting-label">লাইন স্পেসিং</div></div>
+      <div class="setting-control">
+        <button class="stepper-btn" onclick="adjustLineHeight(-0.1)">−</button>
+        <div class="stepper-value" id="sv-lh">১.৮</div>
+        <button class="stepper-btn" onclick="adjustLineHeight(0.1)">+</button>
+      </div>
+    </div>
+
+    <div class="setting-row">
+      <div><div class="setting-label">পেজ ওরিয়েন্টেশন</div></div>
+      <div class="seg-control">
+        <button class="seg-btn active" id="seg-portrait" onclick="setOrientation('portrait')">পোর্ট্রেট</button>
+        <button class="seg-btn" id="seg-landscape" onclick="setOrientation('landscape')">ল্যান্ডস্কেপ</button>
+      </div>
+    </div>
+
+    <div class="setting-row">
+      <div><div class="setting-label">অটো সেভ</div></div>
+      <div class="toggle-switch on" id="autosave-toggle" onclick="toggleAutoSave(this)"></div>
+    </div>
+
+    <button class="action-btn primary-green" onclick="closePanel('settings-panel')" style="margin-top:16px;">✓ সংরক্ষণ করুন</button>
+  </div>
+</div>
+
+<!-- TEMPLATES PANEL -->
+<div class="panel-overlay" id="templates-panel">
+  <div class="bottom-panel">
+    <div class="panel-handle"></div>
+    <div class="panel-title">📋 টেমপ্লেট বাছুন</div>
+    <div class="template-grid">
+      <div class="template-card" onclick="applyTemplate('fatwa')">
+        <div class="tc-icon">⚖️</div>
+        <div class="tc-name">ফতোয়া টেমপ্লেট</div>
+      </div>
+      <div class="template-card" onclick="applyTemplate('letter')">
+        <div class="tc-icon">📜</div>
+        <div class="tc-name">ইসলামিক চিঠি</div>
+      </div>
+      <div class="template-card" onclick="applyTemplate('darul-ifta')">
+        <div class="tc-icon">🏛️</div>
+        <div class="tc-name">দারুল ইফতা ফরম্যাট</div>
+      </div>
+      <div class="template-card" onclick="applyTemplate('notice')">
+        <div class="tc-icon">📢</div>
+        <div class="tc-name">নোটিশ টেমপ্লেট</div>
+      </div>
+      <div class="template-card" onclick="applyTemplate('dars')">
+        <div class="tc-icon">📖</div>
+        <div class="tc-name">দরস / লেকচার</div>
+      </div>
+      <div class="template-card" onclick="applyTemplate('certificate')">
+        <div class="tc-icon">🏅</div>
+        <div class="tc-name">সনদ / সার্টিফিকেট</div>
+      </div>
+    </div>
+    <button class="action-btn outline" onclick="closePanel('templates-panel')">বাতিল করুন</button>
+  </div>
+</div>
+
+<!-- DOCUMENTS PANEL -->
+<div class="panel-overlay" id="docs-panel">
+  <div class="bottom-panel">
+    <div class="panel-handle"></div>
+    <div class="panel-title">📄 আমার ডকুমেন্টসমূহ</div>
+
+    <button class="action-btn primary-green" onclick="newDocument()" style="margin-bottom:16px;">
+      ➕ নতুন দলিল তৈরি করুন
+    </button>
+
+    <div id="docs-list">
+      <!-- dynamically filled -->
+    </div>
+
+    <button class="action-btn outline" onclick="closePanel('docs-panel')" style="margin-top:8px;">বন্ধ করুন</button>
+  </div>
+</div>
+
+<!-- FONT SIZE PANEL -->
+<div class="panel-overlay" id="fontsize-panel">
+  <div class="bottom-panel">
+    <div class="panel-handle"></div>
+    <div class="panel-title">✏️ ফন্ট সাইজ</div>
+    <div class="font-size-grid" id="fontsize-grid"></div>
+    <button class="action-btn outline" onclick="closePanel('fontsize-panel')" style="margin-top:8px;">বন্ধ করুন</button>
+  </div>
+</div>
+
+<!-- SCRIPTS -->
+<script>
+// ════════════════════════════════════════
+// STATE
+// ════════════════════════════════════════
+const state = {
+  fontSize: 14,
+  lineHeight: 1.8,
+  marginTopBottom: 25,
+  marginLeftRight: 20,
+  orientation: 'portrait',
+  isRTL: false,
+  autoSave: true,
+  currentDocId: null,
+  docTitle: 'নতুন দলিল',
+};
+
+// ════════════════════════════════════════
+// INIT
+// ════════════════════════════════════════
+document.addEventListener('DOMContentLoaded', () => {
+  buildFontSizeGrid();
+  applyPageSettings();
+  loadDocs();
+  loadCurrentDoc();
+  updateStatus();
+  setupEditorEvents();
+});
+
+// ════════════════════════════════════════
+// EDITOR EVENTS
+// ════════════════════════════════════════
+function setupEditorEvents() {
+  const editor = document.getElementById('doc-editor');
+
+  editor.addEventListener('input', debounce(() => {
+    updateStatus();
+    if (state.autoSave) saveCurrentDoc();
+  }, 600));
+
+  editor.addEventListener('keydown', (e) => {
+    if (e.key === 'Tab') {
+      e.preventDefault();
+      insertTab();
+    }
+  });
+
+  editor.addEventListener('selectionchange', updateToolbarState);
+  document.addEventListener('selectionchange', updateToolbarState);
+}
+
+function updateToolbarState() {
+  try {
+    const bold = document.queryCommandState('bold');
+    const italic = document.queryCommandState('italic');
+    const underline = document.queryCommandState('underline');
+    document.getElementById('btn-bold').classList.toggle('active', bold);
+    document.getElementById('btn-italic').classList.toggle('active', italic);
+    document.getElementById('btn-underline').classList.toggle('active', underline);
+  } catch(e) {}
+}
+
+// ════════════════════════════════════════
+// EXEC COMMAND WRAPPER
+// ════════════════════════════════════════
+function execCmd(cmd, val) {
+  const editor = document.getElementById('doc-editor');
+  editor.focus();
+  try {
+    document.execCommand(cmd, false, val || null);
+  } catch(e) {}
+  updateToolbarState();
+}
+
+// ════════════════════════════════════════
+// FONT SIZE
+// ════════════════════════════════════════
+const FONT_SIZES = [8,10,11,12,13,14,16,18,20,22,24,28,32,36,48];
+
+function buildFontSizeGrid() {
+  const grid = document.getElementById('fontsize-grid');
+  grid.innerHTML = '';
+  FONT_SIZES.forEach(s => {
+    const btn = document.createElement('button');
+    btn.className = 'fs-btn' + (s === state.fontSize ? ' active' : '');
+    btn.textContent = toBengaliNum(s);
+    btn.onclick = () => { setFontSize(s); closePanel('fontsize-panel'); };
+    grid.appendChild(btn);
+  });
+}
+
+function setFontSize(sz) {
+  state.fontSize = sz;
+  document.getElementById('font-size-display').textContent = toBengaliNum(sz);
+  document.getElementById('doc-editor').style.fontSize = sz + 'pt';
+  buildFontSizeGrid();
+  showToast('ফন্ট সাইজ: ' + toBengaliNum(sz) + ' pt');
+}
+
+function changeFontSize(delta) {
+  const idx = FONT_SIZES.indexOf(state.fontSize);
+  let newIdx = idx + (delta > 0 ? 1 : -1);
+  newIdx = Math.max(0, Math.min(FONT_SIZES.length - 1, newIdx));
+  setFontSize(FONT_SIZES[newIdx]);
+}
+
+// ════════════════════════════════════════
+// RTL / LTR
+// ════════════════════════════════════════
+function toggleRTL() {
+  state.isRTL = true;
+  const editor = document.getElementById('doc-editor');
+  editor.style.direction = 'rtl';
+  editor.style.fontFamily = 'var(--font-ar)';
+  editor.style.textAlign = 'right';
+  document.getElementById('btn-rtl').classList.add('active');
+  document.getElementById('btn-ltr').classList.remove('active');
+  editor.focus();
+  showToast('আরবি মোড সক্রিয় (RTL)');
+}
+
+function toggleLTR() {
+  state.isRTL = false;
+  const editor = document.getElementById('doc-editor');
+  editor.style.direction = 'ltr';
+  editor.style.fontFamily = 'var(--font-bn)';
+  editor.style.textAlign = 'left';
+  document.getElementById('btn-ltr').classList.add('active');
+  document.getElementById('btn-rtl').classList.remove('active');
+  editor.focus();
+  showToast('বাংলা মোড সক্রিয় (LTR)');
+}
+
+// ════════════════════════════════════════
+// PAGE SETTINGS
+// ════════════════════════════════════════
+function applyPageSettings() {
+  const page = document.getElementById('a4-page');
+  const editor = document.getElementById('doc-editor');
+
+  if (state.orientation === 'portrait') {
+    page.style.aspectRatio = '210 / 297';
+  } else {
+    page.style.aspectRatio = '297 / 210';
+  }
+
+  const m = state.marginTopBottom;
+  const lr = state.marginLeftRight;
+  editor.style.padding = `${pxFromMM(m)}px ${pxFromMM(lr)}px`;
+  editor.style.lineHeight = state.lineHeight;
+}
+
+function pxFromMM(mm) {
+  // Approximate: 1mm ≈ 3.78px at 96dpi, but for visual representation scale down
+  return Math.round(mm * 1.5);
+}
+
+function adjustMargin(type, delta) {
+  if (type === 'topbottom') {
+    state.marginTopBottom = Math.max(5, Math.min(50, state.marginTopBottom + delta));
+    document.getElementById('sv-topbottom').textContent = toBengaliNum(state.marginTopBottom);
+  } else {
+    state.marginLeftRight = Math.max(5, Math.min(50, state.marginLeftRight + delta));
+    document.getElementById('sv-leftright').textContent = toBengaliNum(state.marginLeftRight);
+  }
+  applyPageSettings();
+}
+
+function adjustLineHeight(delta) {
+  state.lineHeight = Math.max(1.0, Math.min(3.0, Math.round((state.lineHeight + delta) * 10) / 10));
+  document.getElementById('sv-lh').textContent = state.lineHeight.toFixed(1).replace('.', '.').split('').map(c => toBengaliNum(c, true)).join('');
+  applyPageSettings();
+}
+
+function setOrientation(o) {
+  state.orientation = o;
+  document.getElementById('seg-portrait').classList.toggle('active', o === 'portrait');
+  document.getElementById('seg-landscape').classList.toggle('active', o === 'landscape');
+  applyPageSettings();
+  showToast(o === 'portrait' ? 'পোর্ট্রেট মোড' : 'ল্যান্ডস্কেপ মোড');
+}
+
+// ════════════════════════════════════════
+// STATUS BAR
+// ════════════════════════════════════════
+function updateStatus() {
+  const text = document.getElementById('doc-editor').innerText || '';
+  const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+  const chars = text.length;
+  document.getElementById('st-words').textContent = 'শব্দ: ' + toBengaliNum(words);
+  document.getElementById('st-chars').textContent = 'অক্ষর: ' + toBengaliNum(chars);
+}
+
+// ════════════════════════════════════════
+// KEYBOARD TOOLBAR ACTIONS
+// ════════════════════════════════════════
+function insertTab() {
+  const editor = document.getElementById('doc-editor');
+  editor.focus();
+  document.execCommand('insertText', false, '\u00a0\u00a0\u00a0\u00a0');
+}
+
+function doClipboard(action) {
+  const editor = document.getElementById('doc-editor');
+  editor.focus();
+  try {
+    if (action === 'copy') {
+      document.execCommand('copy');
+      showToast('কপি হয়েছে');
+    } else if (action === 'cut') {
+      document.execCommand('cut');
+      showToast('কাট হয়েছে');
+    } else if (action === 'paste') {
+      navigator.clipboard.readText().then(text => {
+        document.execCommand('insertText', false, text);
+        showToast('পেস্ট হয়েছে');
+      }).catch(() => {
+        document.execCommand('paste');
+      });
+    }
+  } catch(e) {
+    showToast('ক্লিপবোর্ড অনুমতি প্রয়োজন');
+  }
+}
+
+function moveCursor(dir) {
+  const editor = document.getElementById('doc-editor');
+  editor.focus();
+  const sel = window.getSelection();
+  if (!sel || sel.rangeCount === 0) return;
+  const range = sel.getRangeAt(0);
+  const node = range.startContainer;
+  const offset = range.startOffset;
+
+  if (dir === 'Left' && offset > 0) {
+    range.setStart(node, offset - 1);
+    range.collapse(true);
+  } else if (dir === 'Right') {
+    const len = node.textContent ? node.textContent.length : 0;
+    if (offset < len) {
+      range.setStart(node, offset + 1);
+      range.collapse(true);
+    }
+  } else {
+    // Up/Down: use keyboard simulation
+    const event = new KeyboardEvent('keydown', { key: 'Arrow' + dir, bubbles: true });
+    editor.dispatchEvent(event);
+  }
+  sel.removeAllRanges();
+  sel.addRange(range);
+}
+
+function insertSpecialChar(char) {
+  const editor = document.getElementById('doc-editor');
+  editor.focus();
+  document.execCommand('insertText', false, char);
+}
+
+// ════════════════════════════════════════
+// AUTOSAVE
+// ════════════════════════════════════════
+function toggleAutoSave(el) {
+  state.autoSave = !state.autoSave;
+  el.classList.toggle('on', state.autoSave);
+  showToast(state.autoSave ? 'অটো সেভ চালু' : 'অটো সেভ বন্ধ');
+}
+
+// ════════════════════════════════════════
+// LOCAL STORAGE DOCUMENT MANAGEMENT
+// ════════════════════════════════════════
+function getDocs() {
+  try { return JSON.parse(localStorage.getItem('fl_docs') || '[]'); } catch { return []; }
+}
+function saveDocs(docs) {
+  localStorage.setItem('fl_docs', JSON.stringify(docs));
+}
+
+function saveCurrentDoc() {
+  const content = document.getElementById('doc-editor').innerHTML;
+  const docs = getDocs();
+  const id = state.currentDocId || ('doc_' + Date.now());
+  state.currentDocId = id;
+
+  const existing = docs.findIndex(d => d.id === id);
+  const doc = {
+    id,
+    title: state.docTitle,
+    content,
+    updatedAt: new Date().toISOString(),
+    settings: { ...state }
+  };
+
+  if (existing >= 0) docs[existing] = doc;
+  else docs.unshift(doc);
+
+  saveDocs(docs);
+  document.getElementById('st-save').textContent = '✓ সংরক্ষিত';
+  document.getElementById('st-save').style.color = '#10b981';
+}
+
+function loadCurrentDoc() {
+  const docs = getDocs();
+  if (docs.length > 0) {
+    loadDoc(docs[0]);
+  }
+}
+
+function loadDoc(doc) {
+  state.currentDocId = doc.id;
+  state.docTitle = doc.title;
+  document.getElementById('doc-editor').innerHTML = doc.content || '';
+  document.getElementById('doc-title-display').textContent = doc.title;
+  if (doc.settings) {
+    Object.assign(state, doc.settings, { currentDocId: doc.id });
+    applyPageSettings();
+  }
+  updateStatus();
+  closePanel('docs-panel');
+}
+
+function loadDocs() {
+  const docs = getDocs();
+  const list = document.getElementById('docs-list');
+  list.innerHTML = '';
+  if (docs.length === 0) {
+    list.innerHTML = '<p style="text-align:center;color:#666;padding:20px 0;">কোনো ডকুমেন্ট নেই</p>';
+    return;
+  }
+  docs.forEach(doc => {
+    const el = document.createElement('div');
+    el.className = 'doc-item';
+    const date = new Date(doc.updatedAt).toLocaleDateString('bn-BD');
+    el.innerHTML = `
+      <div class="doc-icon">📄</div>
+      <div class="doc-info">
+        <div class="doc-title">${escHtml(doc.title)}</div>
+        <div class="doc-meta">${date}</div>
+      </div>
+      <div class="doc-actions">
+        <button class="doc-action-btn" onclick="deleteDoc('${doc.id}',event)" title="মুছুন">🗑️</button>
+      </div>
+    `;
+    el.addEventListener('click', (e) => {
+      if (!e.target.closest('.doc-action-btn')) loadDoc(doc);
+    });
+    list.appendChild(el);
+  });
+}
+
+function deleteDoc(id, e) {
+  e.stopPropagation();
+  if (!confirm('এই ডকুমেন্টটি মুছে ফেলবেন?')) return;
+  const docs = getDocs().filter(d => d.id !== id);
+  saveDocs(docs);
+  if (state.currentDocId === id) {
+    state.currentDocId = null;
+    document.getElementById('doc-editor').innerHTML = '';
+  }
+  loadDocs();
+  showToast('মুছে ফেলা হয়েছে');
+}
+
+function newDocument() {
+  state.currentDocId = null;
+  state.docTitle = 'নতুন দলিল ' + new Date().toLocaleDateString('bn-BD');
+  document.getElementById('doc-editor').innerHTML = '';
+  document.getElementById('doc-title-display').textContent = state.docTitle;
+  updateStatus();
+  closePanel('docs-panel');
+  document.getElementById('doc-editor').focus();
+  showToast('নতুন দলিল তৈরি হয়েছে');
+}
+
+// ════════════════════════════════════════
+// TEMPLATES
+// ════════════════════════════════════════
+const TEMPLATES = {
+  fatwa: `<div style="text-align:center;font-family:'Amiri',serif;font-size:22pt;direction:rtl;color:#064e3b;border-bottom:2px solid #d4a853;padding-bottom:8pt;margin-bottom:12pt;">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِیْمِ</div>
+<div style="text-align:center;font-size:18pt;font-weight:700;margin-bottom:8pt;">ফতোয়া</div>
+<div style="font-size:13pt;margin-bottom:6pt;"><strong>বিষয়:</strong> ___________________________________________</div>
+<div style="font-size:13pt;margin-bottom:16pt;"><strong>প্রশ্নকারী:</strong> ___________________________________________</div>
+<div style="font-weight:700;font-size:14pt;margin-bottom:8pt;">প্রশ্ন:</div>
+<div style="margin-bottom:16pt;font-size:13pt;">এখানে প্রশ্ন লিখুন...</div>
+<div style="font-weight:700;font-size:14pt;margin-bottom:8pt;">উত্তর:</div>
+<div style="font-size:13pt;margin-bottom:12pt;">আলহামদুলিল্লাহ। এখানে উত্তর লিখুন...</div>
+<div style="font-family:'Amiri',serif;direction:rtl;text-align:right;font-size:14pt;color:#064e3b;margin:12pt 0;padding:8pt;border-right:3px solid #d4a853;background:rgba(6,78,59,0.05);">وَاللّٰهُ أَعْلَمُ بِالصَّوَابِ</div>
+<div style="margin-top:20pt;font-size:13pt;">মুফতী: ___________________________________________</div>
+<div style="font-size:13pt;">তারিখ: ___________________________________________</div>`,
+
+  letter: `<div style="text-align:center;font-family:'Amiri',serif;font-size:20pt;direction:rtl;color:#064e3b;">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِیْمِ</div>
+<div style="text-align:left;margin-top:16pt;font-size:13pt;">তারিখ: ___________</div>
+<div style="margin:12pt 0;font-size:13pt;"><strong>বরাবর,</strong><br/>___________________________________________<br/>___________________________________________</div>
+<div style="font-size:13pt;margin-bottom:12pt;"><strong>বিষয়:</strong> ___________________________________________</div>
+<div style="margin-bottom:8pt;font-size:13pt;">আস-সালামু আলাইকুম ওয়া রাহমাতুল্লাহি ওয়া বারাকাতুহু।</div>
+<div style="font-size:13pt;min-height:80pt;">এখানে চিঠির মূল বিষয়বস্তু লিখুন...</div>
+<div style="margin-top:24pt;font-size:13pt;">আপনার বিশ্বস্ত,<br/>___________________________________________<br/>___________________________________________</div>`,
+
+  'darul-ifta': `<div style="text-align:center;border:2px solid #064e3b;padding:12pt;margin-bottom:12pt;">
+<div style="font-family:'Amiri',serif;font-size:22pt;direction:rtl;color:#064e3b;">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِیْمِ</div>
+<div style="font-size:18pt;font-weight:700;margin-top:6pt;">দারুল ইফতা</div>
+<div style="font-size:12pt;color:#666;">___________________________________________</div>
+</div>
+<div style="font-size:13pt;"><strong>ফতোয়া নং:</strong> _______  <strong>তারিখ:</strong> ___________</div>
+<div style="margin:10pt 0;font-size:13pt;"><strong>প্রশ্নের বিবরণ:</strong></div>
+<div style="font-size:13pt;margin-bottom:16pt;border-left:3px solid #d4a853;padding-left:8pt;">এখানে প্রশ্ন লিখুন...</div>
+<div style="font-size:13pt;"><strong>শরঈ সমাধান:</strong></div>
+<div style="font-size:13pt;margin-top:8pt;">এখানে উত্তর লিখুন...</div>
+<div style="margin-top:20pt;display:flex;justify-content:space-between;font-size:12pt;">
+<div>মুফতীর স্বাক্ষর: ___________</div>
+<div>সিল মোহর</div>
+</div>`,
+
+  notice: `<div style="text-align:center;font-size:20pt;font-weight:700;border-bottom:3px double #064e3b;padding-bottom:8pt;margin-bottom:16pt;">নোটিশ</div>
+<div style="font-size:13pt;margin-bottom:12pt;text-align:right;">তারিখ: ___________</div>
+<div style="font-size:13pt;margin-bottom:16pt;"><strong>বিষয়:</strong> ___________________________________________</div>
+<div style="font-size:13pt;min-height:100pt;">নোটিশের বিস্তারিত বিষয়বস্তু এখানে লিখুন...</div>
+<div style="margin-top:24pt;font-size:13pt;">___________________________________________<br/><strong>স্বাক্ষর</strong><br/>___________________________________________<br/>পদবি ও সিল</div>`,
+
+  dars: `<div style="text-align:center;font-family:'Amiri',serif;font-size:20pt;direction:rtl;color:#064e3b;margin-bottom:8pt;">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِیْمِ</div>
+<div style="text-align:center;font-size:18pt;font-weight:700;margin-bottom:4pt;">দরস / বয়ান</div>
+<div style="text-align:center;font-size:14pt;color:#064e3b;margin-bottom:16pt;border-bottom:1px solid #d4a853;padding-bottom:8pt;">বিষয়: ___________________________________________</div>
+<div style="font-weight:700;font-size:14pt;margin-bottom:8pt;">ভূমিকা:</div>
+<div style="font-size:13pt;margin-bottom:16pt;">এখানে ভূমিকা লিখুন...</div>
+<div style="font-weight:700;font-size:14pt;margin-bottom:8pt;">আলোচনা:</div>
+<div style="font-size:13pt;margin-bottom:16pt;">মূল আলোচনা এখানে লিখুন...</div>
+<div style="font-weight:700;font-size:14pt;margin-bottom:8pt;">উপসংহার:</div>
+<div style="font-size:13pt;">___________________________________________</div>`,
+
+  certificate: `<div style="text-align:center;border:4px double #d4a853;padding:20pt;min-height:200pt;">
+<div style="font-family:'Amiri',serif;font-size:20pt;direction:rtl;color:#064e3b;margin-bottom:8pt;">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِیْمِ</div>
+<div style="font-size:22pt;font-weight:700;margin:8pt 0;color:#064e3b;">সনদপত্র</div>
+<div style="font-size:13pt;margin:16pt 0;">এই সনদপত্র প্রদান করা যাচ্ছে যে,</div>
+<div style="font-size:18pt;font-weight:700;border-bottom:1px solid #064e3b;display:inline-block;min-width:200pt;margin:8pt 0;">___________</div>
+<div style="font-size:13pt;margin:16pt 0;">___________________________________________<br/>___________________________________________</div>
+<div style="margin-top:30pt;display:flex;justify-content:space-around;font-size:12pt;">
+<div style="text-align:center;border-top:1px solid #333;min-width:80pt;padding-top:6pt;">প্রধানের স্বাক্ষর</div>
+<div style="text-align:center;border-top:1px solid #333;min-width:80pt;padding-top:6pt;">সিল ও তারিখ</div>
+</div>
+</div>`
+};
+
+function applyTemplate(key) {
+  const tmpl = TEMPLATES[key];
+  if (!tmpl) return;
+  if (document.getElementById('doc-editor').innerHTML.trim()) {
+    if (!confirm('বর্তমান লেখা মুছে টেমপ্লেট লাগাবেন?')) return;
+  }
+  document.getElementById('doc-editor').innerHTML = tmpl;
+  closePanel('templates-panel');
+  showToast('টেমপ্লেট প্রয়োগ হয়েছে');
+  updateStatus();
+  if (state.autoSave) saveCurrentDoc();
+}
+
+// ════════════════════════════════════════
+// EXPORT — PDF
+// ════════════════════════════════════════
+async function exportPDF() {
+  showToast('PDF তৈরি হচ্ছে...');
+  closePanel('export-panel');
+
+  await new Promise(r => setTimeout(r, 300));
+
+  const content = document.getElementById('doc-editor').innerHTML;
+  const marginT = state.marginTopBottom;
+  const marginLR = state.marginLeftRight;
+
+  const html = `<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;600;700&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap');
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  @page {
+    size: ${state.orientation === 'portrait' ? 'A4 portrait' : 'A4 landscape'};
+    margin: ${marginT}mm ${marginLR}mm;
+  }
+  body {
+    font-family: 'Noto Serif Bengali', serif;
+    font-size: 14pt;
+    line-height: ${state.lineHeight};
+    color: #1c1917;
+    background: white;
+  }
+  [dir="rtl"], .arabic-block {
+    direction: rtl;
+    font-family: 'Amiri', serif;
+    font-size: 16pt;
+    line-height: 2.2;
+  }
+</style>
+</head>
+<body>${content}</body>
+</html>`;
+
+  const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+
+  // Use print dialog via popup
+  const win = window.open(url, '_blank');
+  if (win) {
+    win.onload = () => {
+      win.focus();
+      setTimeout(() => { win.print(); }, 800);
+    };
+    showToast('ব্রাউজারে প্রিন্ট/PDF সেভ করুন');
+  } else {
+    // Fallback: download HTML
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = (state.docTitle || 'fatwa') + '.html';
+    a.click();
+    showToast('HTML ডাউনলোড হয়েছে — ব্রাউজারে খুলে প্রিন্ট করুন');
+  }
+}
+
+// ════════════════════════════════════════
+// EXPORT — DOCX (simple HTML-based)
+// ════════════════════════════════════════
+function exportDOCX() {
+  showToast('Word ফাইল তৈরি হচ্ছে...');
+  closePanel('export-panel');
+
+  const content = document.getElementById('doc-editor').innerHTML;
+  const docx = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<html xmlns:o="urn:schemas-microsoft-com:office:office"
+      xmlns:w="urn:schemas-microsoft-com:office:word"
+      xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+<meta charset="UTF-8">
+<title>${escHtml(state.docTitle)}</title>
+<!--[if gte mso 9]><xml>
+<w:WordDocument>
+  <w:View>Print</w:View>
+  <w:Zoom>100</w:Zoom>
+</w:WordDocument>
+</xml><![endif]-->
+<style>
+  body { font-family: 'Noto Serif Bengali', serif; font-size: 14pt; line-height: ${state.lineHeight}; margin: ${state.marginTopBottom}mm ${state.marginLeftRight}mm; }
+  [dir="rtl"] { font-family: 'Amiri', serif; font-size: 16pt; direction: rtl; text-align: right; }
+</style>
+</head>
+<body>${content}</body>
+</html>`;
+
+  const blob = new Blob(['\ufeff' + docx], { type: 'application/msword;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = (state.docTitle || 'fatwa') + '.doc';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
+  showToast('Word ফাইল ডাউনলোড হয়েছে');
+}
+
+function printDoc() {
+  closePanel('export-panel');
+  setTimeout(() => window.print(), 300);
+}
+
+// ════════════════════════════════════════
+// PANEL HELPERS
+// ════════════════════════════════════════
+function openPanel(id) {
+  document.getElementById(id).classList.add('open');
+  if (id === 'docs-panel') loadDocs();
+}
+function closePanel(id) {
+  document.getElementById(id).classList.remove('open');
+}
+
+// Close on overlay click
+document.querySelectorAll('.panel-overlay').forEach(overlay => {
+  overlay.addEventListener('click', (e) => {
+    if (e.target === overlay) overlay.classList.remove('open');
+  });
+});
+
+// ════════════════════════════════════════
+// TOAST
+// ════════════════════════════════════════
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// ════════════════════════════════════════
+// UTILS
+// ════════════════════════════════════════
+const BENGALI_NUMS = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
+function toBengaliNum(n, dotOk) {
+  return String(n).split('').map(c => {
+    if (c >= '0' && c <= '9') return BENGALI_NUMS[parseInt(c)];
+    if (c === '.' && dotOk) return '.';
+    return c;
+  }).join('');
+}
+
+function escHtml(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function debounce(fn, delay) {
+  let t;
+  return (...args) => { clearTimeout(t); t = setTimeout(() => fn(...args), delay); };
+}
+
+// Keyboard shortcuts
+document.addEventListener('keydown', (e) => {
+  if ((e.ctrlKey || e.metaKey)) {
+    if (e.key === 's') { e.preventDefault(); saveCurrentDoc(); showToast('সংরক্ষিত হয়েছে'); }
+    if (e.key === 'p') { e.preventDefault(); printDoc(); }
+  }
+});
+
+// ════════════════════════════════════════
+// LTR active by default
+// ════════════════════════════════════════
+document.getElementById('btn-ltr').classList.add('active');
+</script>
+</body>
+</html>
